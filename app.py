@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 
 app = Flask(__name__)
 
@@ -6,7 +6,7 @@ users = {}
 
 @app.route("/")
 def home():
-    return "Qadri Platform 😎🔥"
+    return render_template("index.html")
 
 @app.route("/register", methods=["POST"])
 def register():
@@ -39,13 +39,6 @@ def login():
     return jsonify({
         "message": "Invalid username or password"
     }), 401
-
-
-@app.route("/download")
-def download():
-    return jsonify({
-        "message": "Download page coming soon 📁"
-    })
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
